@@ -8,7 +8,7 @@ Pour chaque prototype, noter dans son README : l'hypothèse testée, la machine 
 
 ## Hypothèses communes
 
-- **Machine de mesure** : AMD Ryzen 7 5700X (8 cœurs, 16 threads), 32 Go de DDR4 (2 × 16 Go), NVIDIA RTX 3060 12 Go. Les prototypes P-00 à P-09 y ont été mesurés ; elle reste la machine de mesure des prototypes et la **référence du client** (navigateur).
+- **Machine de mesure** : AMD Ryzen 7 5700X (8 cœurs, 16 threads), 32 Go de DDR4 (2 × 16 Go), NVIDIA RTX 3060 12 Go. Les prototypes P-00 à P-09 y ont été mesurés ; elle reste la machine de mesure des prototypes et la **référence du client** (natif).
 - **Référence du serveur** (F-02) : `srv.labatailledefrance.fr`, AMD EPYC 7351P (16 cœurs, 32 threads), 128 Go de mémoire, deux disques durs de 8 To en RAID 0, 1 Gbit/s ; k3s et Traefik. Elle fixe le budget d'agents ; les prototypes de capacité (P-14) s'y mesurent.
 - **Fréquence de simulation** : hypothèse de départ 20 ticks par seconde, indépendante de la fréquence d'affichage.
 - **Budget** (révisé, A-02) : pas d'accélération, simulation sur le serveur. Le tick dispose de **50 ms** à 20 Hz, sans rendu, moins une marge à fixer. Côté client, une frame dure 16,6 ms à 60 images par seconde, pour le rendu seul. Les budgets « à ×10 » et « de ×100 » des prototypes P-01 à P-05 sont historiques.
@@ -88,6 +88,7 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 
 ### P-23 — Client navigateur
 
+- **Abandonné** (2026-11-30) : le navigateur est abandonné, le client est natif Linux ([F-04](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md#f-04--plateformes-cibles)) ; les critères de temps de frame et de mémoire restent à mesurer sur le client natif.
 - **Problème** : F-01, F-04, C-04, C-05.
 - **Objectif** : afficher une tile dense de Paris dans le navigateur, avec Bevy compilé en WebAssembly et rendu en WebGPU, sur la machine de mesure (Linux, Wayland).
 - **Méthode** : partir du client natif de P-24 ; bâtiments générés dans le client (P-08), étalés sur plusieurs frames ou confiés à des Web Workers ; zombies reçus du serveur et rendus par instanciation ; mémoire suivie sous la limite de 4 Go du wasm32. Vérifier d'abord la disponibilité de WebGPU sous Linux dans Chrome et Firefox.
@@ -122,7 +123,7 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 
 - **Problème** : C-02, C-03, C-04.
 - **Objectif** : zoom continu du soldat en vue isométrique à la carte d'état-major, puis au globe (cartes des territoires plaquées dessus, C-03), et trajet Paris → La Réunion sans écran de chargement ; **fixer le seuil de bascule** entre la 3D et la vue simplifiée (C-02).
-- **Méthode** : chargement et déchargement des tiles 3D et 2D à la volée pendant les mouvements de caméra, **dans le navigateur**, les tiles venant du serveur (P-22, P-23). Les bâtiments y sont générés en tâche de fond et envoyés par morceaux de 250 m (P-08).
+- **Méthode** : chargement et déchargement des tiles 3D et 2D à la volée pendant les mouvements de caméra, **dans le client natif**, les tiles venant du serveur (P-22). Les bâtiments y sont générés en tâche de fond et envoyés par morceaux de 250 m (P-08).
 - **Critère** : aucune frame au-dessus du budget (mesure du p99 du temps de frame) pendant le trajet ; seuil de bascule choisi.
 
 ### P-11 — Rendu des foules
