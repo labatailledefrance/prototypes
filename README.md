@@ -194,7 +194,7 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 ### P-20 — Cargaison et emballage
 
 - **Problème** : A-09, D-05.
-- **Objectif** : valider le modèle de données des objets (lots, emballer / déballer, inspection).
+- **Objectif** : valider le modèle de données des objets (lots, emballer / déballer, inspection). Porte sur l'après-beta : la beta 1 gère la cargaison en lots seulement, sans caisses ni palettes ([D-05](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md#d-05--inspection-de-la-cargaison), 2026-12-02).
 - **Méthode** : conteneurs contenant des palettes contenant des caisses contenant des lots ; calcul de masse et de volume ; inspection.
 - **Critère** : temps de calcul de la masse d'un navire chargé et du total par ressource ; coût d'une recherche par ressource dans tout le monde ; simplicité du modèle.
 
