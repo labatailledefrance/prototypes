@@ -137,8 +137,9 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 
 - **Problème** : C-06.
 - **Objectif** : voir les unités à travers les bâtiments parisiens en vue isométrique.
-- **Méthode** : transparence par tramage des bâtiments entre la caméra et les unités, et silhouettes des unités et des zombies à travers les murs (choix fait, C-06) ; choisir la méthode dans le shader. Les bâtiments sont des morceaux fusionnés de 250 m dont chaque sommet porte l'indice de son bâtiment (P-08) : la transparence et la découpe se font dans le shader.
+- **Méthode** : transparence par tramage des bâtiments entre la caméra et les unités, et silhouettes des unités et des zombies à travers les murs ; choisir la méthode dans le shader. Les bâtiments sont des morceaux fusionnés de 250 m dont chaque sommet porte l'indice de son bâtiment (P-08) : la transparence et la découpe se font dans le shader.
 - **Critère** : lisibilité jugée en test de jeu ; coût de rendu.
+- **Statut** : **abandonné** (2026-12-08) : C-06 décidé sans silhouette ni transparence, une unité cachée l'est.
 
 ## Phase 3 — Les systèmes
 
