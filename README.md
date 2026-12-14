@@ -122,14 +122,14 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 ### P-10 — Streaming et niveaux de vue
 
 - **Problème** : C-02, C-03, C-04.
-- **Objectif** : zoom continu du soldat en vue isométrique à la carte d'état-major, puis au globe (cartes des territoires plaquées dessus, C-03), et trajet Paris → La Réunion sans écran de chargement ; **fixer le seuil de bascule** entre la 3D et la vue simplifiée (C-02).
+- **Objectif** : zoom continu du soldat, en vue 3D (perspective), à la carte d'état-major, puis au globe (cartes des territoires plaquées dessus, C-03), et trajet Paris → La Réunion sans écran de chargement ; **fixer le seuil de bascule** entre la 3D et la vue simplifiée (C-02).
 - **Méthode** : chargement et déchargement des tiles 3D et 2D à la volée pendant les mouvements de caméra, **dans le client natif**, les tiles venant du serveur (P-22). Les bâtiments y sont générés en tâche de fond et envoyés par morceaux de 250 m (P-08).
 - **Critère** : aucune frame au-dessus du budget (mesure du p99 du temps de frame) pendant le trajet ; seuil de bascule choisi.
 
 ### P-11 — Rendu des foules
 
 - **Problème** : C-05.
-- **Objectif** : afficher des milliers de zombies en vue isométrique.
+- **Objectif** : afficher des milliers de zombies en vue 3D rapprochée.
 - **Méthode** : instanciation GPU, animation sur GPU, imposteurs à distance ; carte de densité en vue 2D.
 - **Critère** : nombre de zombies affichables à 60 images par seconde.
 
