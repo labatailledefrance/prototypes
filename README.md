@@ -4,7 +4,7 @@ Prototypes techniques jetables. Chaque prototype est une petite codebase indépe
 
 Pour chaque prototype, noter dans son README : l'hypothèse testée, la machine utilisée, les mesures obtenues et la conclusion.
 
-**P-24 à P-26 ne sont pas versionnés** : leurs dossiers restent sur la machine de l'utilisateur (`.gitignore`). Leurs mesures, constats et décisions sont reportés dans [OPEN-PROBLEMS.md](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md), qui fait foi.
+**P-24 à P-27 ne sont pas versionnés** : leurs dossiers restent sur la machine de l'utilisateur (`.gitignore`). Leurs mesures, constats et décisions sont reportés dans [OPEN-PROBLEMS.md](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md), qui fait foi.
 
 ## Hypothèses communes
 
@@ -233,3 +233,13 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 - **Critères** : couverture contrôlée ; frame p99 sur un survol du pays ; délai d'arrivée d'une tile ; mémoire indépendante de la carte ; tick avec un foyer à Paris ; débit ; comptes et déterminisme.
 - **Prompt de départ** : `p26-france/PROMPT.md` (local).
 - **État** (2026-11-25, en cours ; dossier local `p26-france/`, non versionné) : jeu sans tableaux fixes (tile = zone, ix, iy) ; chaîne généralisée, conforme à P-07 sur la Manche et Paris, produite aussi pour La Réunion et les Hautes-Alpes ; tiles et partie servies depuis le cluster et **jouables** par tunnel (Manche, La Réunion) ; globe continu et carte multi-zones. Relief national retenu : LiDAR HD en 1 m, complété par le RGE ALTI. Restent : téléchargements (RGE ALTI, LiDAR HD), reste de la France, graphe routier national, mesures complètes, étapes 6 et 7. Détail dans OPEN-PROBLEMS (B-01, H-06, C-01 à C-04, A-07, H-01).
+
+## Phase 5 — Effets
+
+### P-27 — Explosion nucléaire et nuages volumétriques
+
+- **Problème** : G-05, A-06, A-11, C-07, C-08, E-01.
+- **Objectif** : une explosion nucléaire réaliste et à l'échelle (ASMP-A et M51), et des nuages volumétriques réels, d'un même moteur, avant de les porter dans la beta 1.
+- **Méthode** : application Bevy autonome (même version et même fork que `beta1-client`), qui ne touche à aucun dépôt de la beta 1 ; relief et arbres réels de la forêt du Cranou (tiles de production). Lois physiques de l'explosion d'après Glasstone et Dolan (1977) et Brode, testées contre leurs tables, écrites pour passer telles quelles dans `beta1-common`. Double éclair, lumière de la boule de feu, exposition ; souffle et phase négative dans le shader des arbres, arbres abattus ; moteur volumétrique (raymarching en résolution réduite, reprojection temporelle, mêlé à la profondeur) pour le champignon et la couche nuageuse d'ARPEGE (nébulosité par couches, vent en altitude) ; allumage par fluence des cases de 2 m (ligne de vue, seuils par combustible), comparé à Nukemap ; son retardé par la distance ; curseur de temps pour rejouer.
+- **Critères** : chronologie conforme aux lois (écarts aux tables) ; temps GPU du moteur volumétrique (p50, p99) sur la RTX 3060, 2 ms visées en 1080p ; temps et empreinte de l'allumage (même carte à 1 et 16 threads) ; surface allumée par temps clair et par brume ; avis de l'utilisateur sur le rendu : terrifiant, jamais « jeu vidéo ».
+- **État** (en cours ; dossier local `p27-nucleaire/`, non versionné) : lois de Brode et de G&D à 1 % des valeurs de référence ; allumage par fluence sur les tiles réelles (TNA sur le Cranou : 5 à 26 millions de cases selon la météo, 1 à 18 s sur 16 threads, même empreinte à 1 et 16 threads) ; rendu jugé par l'utilisateur en jeu (double éclair et exposition, souffle sur les arbres, champignon volumétrique, panaches, son retardé) ; moteur volumétrique à environ 2 ms avec reprojection temporelle. Restent : feu agrégé, ruines, feu des bâtiments, point zéro, couche nuageuse de la météo v2. Détail dans OPEN-PROBLEMS (G-05, A-06, C-07, E-01).
