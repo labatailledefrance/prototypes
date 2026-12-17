@@ -430,7 +430,7 @@ Prises par l'utilisateur sur les recommandations de ce prototype (toutes suivies
 - **Générer au chargement**, en tâche de fond, sans rien stocker.
 - **Rendu** : **morceaux de 250 m** fusionnés, envoyés au GPU par une file limitée en octets par frame, au format compressé de Bevy ; ni entité par bâtiment, ni instanciation des volumes ; **indice du bâtiment par sommet** pour la transparence et la découpe (C-06, P-12).
 - **Monuments** : **liste écrite à la main** d'identifiants BD TOPO ; **gabarits par nature** pour les églises, chapelles, châteaux, forts, phares et moulins.
-- **États** : endommagé = couleurs seulement ; effondré = un seul relief de gravats sur l'emprise dilatée de 0,3 × la hauteur (6 m au plus, valeurs de départ), cases infranchissables pour les humains et les véhicules.
+- **États** : endommagé = couleurs seulement (remplacé : vitres soufflées, toit arraché, façade roussie, [B-02](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md#b-02--génération-des-bâtiments)) ; effondré = un seul relief de gravats sur l'emprise dilatée de 0,3 × la hauteur (6 m au plus, valeurs de départ), cases infranchissables pour les humains et les véhicules.
 - **Format de tile** (B-01) : la section `bati` reçoit la hauteur du toit, les matériaux des murs et du toit, et la porte ; la chaîne nettoie les emprises auto-sécantes.
 - **Sauvegarde** (A-13) : identifiant, état et barre de vie des seuls bâtiments modifiés, dans le fichier de leur tile ; tout le reste se régénère.
 - **Liste des monuments** : courte (quelques dizaines de sites nationaux), écrite à la main ; pas de téléchargement de la base Mérimée.
