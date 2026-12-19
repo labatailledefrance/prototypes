@@ -161,7 +161,7 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 
 - **Problème** : A-04.
 - **Objectif** : résoudre des milliers de tirs par seconde.
-- **Méthode** : chance de toucher la tête selon l'arme, la distance et l'entraînement ; explosions par zone.
+- **Méthode** : chance de toucher la tête selon l'arme, la distance et l'entraînement ; effets des explosions tirés de la surpression et de la fluence (lois de `beta1-common`, G-05, 2026-12-19).
 - **Critère** : tirs résolus par seconde ; cohérence statistique avec les probabilités attendues.
 
 ### P-16 — Entassement et franchissement
