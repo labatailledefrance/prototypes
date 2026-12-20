@@ -4,7 +4,7 @@ Prototypes techniques jetables. Chaque prototype est une petite codebase indépe
 
 Pour chaque prototype, noter dans son README : l'hypothèse testée, la machine utilisée, les mesures obtenues et la conclusion.
 
-**P-24 à P-27 ne sont pas versionnés** : leurs dossiers restent sur la machine de l'utilisateur (`.gitignore`). Leurs mesures, constats et décisions sont reportés dans [OPEN-PROBLEMS.md](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md), qui fait foi.
+**P-24 à P-28 ne sont pas versionnés** : leurs dossiers restent sur la machine de l'utilisateur (`.gitignore`). Leurs mesures, constats et décisions sont reportés dans [OPEN-PROBLEMS.md](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md), qui fait foi.
 
 ## Hypothèses communes
 
@@ -234,7 +234,7 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 - **Prompt de départ** : `p26-france/PROMPT.md` (local).
 - **État** (2026-11-25, en cours ; dossier local `p26-france/`, non versionné) : jeu sans tableaux fixes (tile = zone, ix, iy) ; chaîne généralisée, conforme à P-07 sur la Manche et Paris, produite aussi pour La Réunion et les Hautes-Alpes ; tiles et partie servies depuis le cluster et **jouables** par tunnel (Manche, La Réunion) ; globe continu et carte multi-zones. Relief national retenu : LiDAR HD en 1 m, complété par le RGE ALTI. Restent : téléchargements (RGE ALTI, LiDAR HD), reste de la France, graphe routier national, mesures complètes, étapes 6 et 7. Détail dans OPEN-PROBLEMS (B-01, H-06, C-01 à C-04, A-07, H-01).
 
-## Phase 5 — Effets
+## Phase 5 — Effets et rendu du monde
 
 ### P-27 — Explosion nucléaire et nuages volumétriques
 
@@ -243,3 +243,11 @@ Ces tests valident ou invalident l'architecture. À faire en premier.
 - **Méthode** : application Bevy autonome (même version et même fork que `beta1-client`), qui ne touche à aucun dépôt de la beta 1 ; relief et arbres réels de la forêt du Cranou (tiles de production). Lois physiques de l'explosion d'après Glasstone et Dolan (1977) et Brode, testées contre leurs tables, écrites pour passer telles quelles dans `beta1-common`. Double éclair, lumière de la boule de feu, exposition ; souffle et phase négative dans le shader des arbres, arbres abattus ; moteur volumétrique (raymarching en résolution réduite, reprojection temporelle, mêlé à la profondeur) pour le champignon et la couche nuageuse d'ARPEGE (nébulosité par couches, vent en altitude) ; allumage par fluence des cases de 2 m (ligne de vue, seuils par combustible), comparé à Nukemap ; son retardé par la distance ; curseur de temps pour rejouer.
 - **Critères** : chronologie conforme aux lois (écarts aux tables) ; temps GPU du moteur volumétrique (p50, p99) sur la RTX 3060, 2 ms visées en 1080p ; temps et empreinte de l'allumage (même carte à 1 et 16 threads) ; surface allumée par temps clair et par brume ; avis de l'utilisateur sur le rendu : terrifiant, jamais « jeu vidéo ».
 - **État** (explosion, allumage, feu fin, ruines et feu des bâtiments **portés dans la beta 1** le 2026-12-18 ; nuages de la météo en attente du format v2 ; dossier local `p27-nucleaire/`, non versionné) : lois de Brode et de G&D à 1 % des valeurs de référence ; allumage par fluence sur les tiles réelles (TNA sur le Cranou : 5 à 26 millions de cases selon la météo, 1 à 18 s sur 16 threads, même empreinte à 1 et 16 threads) ; rendu jugé par l'utilisateur en jeu (double éclair et exposition, souffle sur les arbres, champignon volumétrique, panaches, son retardé) ; moteur volumétrique à environ 2 ms avec reprojection temporelle. Restent : point zéro (sol roussi, ombres de l'éclair), couche nuageuse de la météo v2. Détail dans OPEN-PROBLEMS (G-05, A-06, C-07, E-01).
+
+### P-28 — Routes et ponts à l'écran
+
+- **Problème** : C-09, B-05, E-01.
+- **Objectif** : des routes et des ponts qui ressemblent à quelque chose, tirés des données de l'IGN, avant d'en montrer la destruction.
+- **Méthode** : copie du client, du serveur et de `beta1-common` de la beta 1 (comme P-27), qui ne touche à aucun dépôt ; tiles de production locales (Finistère et Manche). Routes en **rubans maillés** depuis l'axe et la largeur de la BD TOPO, posés sur le relief **aplani sous la chaussée** ; **jonctions** aux carrefours ; **marquages** de l'Instruction interministérielle sur la signalisation routière (7e partie) tracés par le shader, leurs nombres dans un fichier de données ; passages piétons, stops, cédez-le-passage et feux **déduits des carrefours**, interdiction de dépasser selon la **visibilité** ; **ponts** générés depuis l'emprise de leurs tabliers et l'altitude des tronçons portés (tablier, garde-corps, piles). Sites : Brest (ponts de Recouvrance et de l'Harteloire, pont de l'Iroise), Ouessant, un échangeur de l'A84 ; un quartier de Paris quand ses tiles seront faites.
+- **Critères** : avis de l'utilisateur sur les captures (une route française reconnaissable, au niveau de Project Zomboid, sous la passe pixel art) ; coût du maillage par tile (p50, p99) et temps GPU des routes sur la RTX 3060 ; sommets ajoutés par tile ; aucun trou ni chevauchement aux carrefours des sites d'essai.
+- **État** : démarré le 2026-12-20 ; dossier local `p28-routes-ponts/`, non versionné.
