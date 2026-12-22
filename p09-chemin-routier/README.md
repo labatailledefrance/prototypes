@@ -276,10 +276,10 @@ L'hypothèse est **vérifiée** : une CCH sur le réseau carrossable recousu dep
 
 - **CCH** sur un **graphe national unique** : la chaîne calcule l'ordre (dissection emboîtée) et livre un fichier du graphe ; le jeu reconstruit la structure et personnalise une **métrique par classe d'itinéraire** au chargement, en tâche de fond. Une modification du réseau passe par une **personnalisation partielle** ; seuls les convois touchés replanifient, **en tâche de fond**, jamais dans le tick.
 - Le **sens de circulation** n'est respecté que sur les **chaussées séparées** (autoroutes, routes à 2 chaussées, bretelles) ; sens uniques urbains, ronds-points et interdictions de tourner ignorés.
-- Un **pont du jeu** est une traversée (tabliers regroupés par la chaîne) : détruit, endommagé ou réparé d'un bloc. Gravats, épaves et barrages du génie coupent les arêtes qu'ils recouvrent.
+- Un **pont du jeu** est une traversée (tabliers regroupés par la chaîne ; par le serveur depuis le 2026-12-20, confirmé le 2026-12-22, B-05) : détruit, endommagé ou réparé d'un bloc. Gravats, épaves et barrages du génie coupent les arêtes qu'ils recouvrent.
 - Une **nouvelle traversée** (pont du génie hors d'un pont existant) ajoute une arête : structure reconstruite avec le même ordre, en tâche de fond (65 ms pour la Manche). Poser un pont du génie sur un pont détruit n'est qu'un changement de métrique.
 - La sauvegarde garde la **liste des modifications du réseau** et l'**itinéraire restant** de chaque unité en mouvement ; graphe et métriques se régénèrent.
-- La chaîne produit un **fichier national du réseau routier** (graphe carrossable, charge des ouvrages, ordre CCH) ; la section `ponts` des tiles reçoit les tronçons portés, le franchissement et la charge calculée ; la section `reseau` reçoit le bit « fictif ».
+- La chaîne produit un **fichier national du réseau routier** (graphe carrossable, charge des ouvrages, ordre CCH) ; la section `ponts` des tiles reçoit les tronçons portés et la charge calculée ; le franchissement (regroupement des tabliers) revient au serveur depuis le 2026-12-20 (B-05) ; la section `reseau` reçoit le bit « fictif ».
 
 Détail et statut : [B-03 et A-07 dans OPEN-PROBLEMS](https://github.com/labatailledefrance/documentation/blob/main/OPEN-PROBLEMS.md).
 
